@@ -16,10 +16,13 @@
 # `pip install --no-deps dustmaps` inside the env (it is pure Python). Then point query.py at it with SPACE_APP_DUST_PYTHON — the dust
 # subcommands re-dispatch to that interpreter; it stays a no-op on WSL/Linux/macOS. Full
 # one-time steps: DUST_WINDOWS_MICROMAMBA_PLAN.md.
-dustmaps
-healpy
-h5py
-scipy
-progressbar2
-six
-tqdm
+#
+# Pinned to the tested versions; constraints.txt holds the indirect dependencies.
+-c constraints.txt
+dustmaps==1.0.14
+healpy==1.19.0
+h5py==3.16.0
+scipy==1.18.0
+progressbar2==4.5.0
+six==1.17.0
+tqdm==4.68.3

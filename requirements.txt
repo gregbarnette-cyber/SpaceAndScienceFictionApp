@@ -1,12 +1,16 @@
-astroquery
-astropy
-requests
-PySide6
-matplotlib>=3.6,<4
-numpy
-pyvo
+# Pinned to the tested versions. Before raising a pin, run the offline suite AND the live tests
+# (SPACE_APP_RUN_LIVE=1) with the new versions, then update the table in SETUP.md.
+# constraints.txt holds the tested versions of the indirect dependencies.
+-c constraints.txt
+astroquery==0.4.11
+astropy==7.2.0
+requests==2.33.1
+PySide6==6.11.0
+matplotlib==3.10.8
+numpy==2.4.4
+pyvo==1.8.1
 
 # Test-only — pytest is the test runner (the app itself does not need it). The tests
 # are written as unittest.TestCase classes, which pytest collects natively.
 # See CLAUDE.md "### Tests".
-pytest
+pytest==9.0.3

@@ -25,9 +25,9 @@ sudo apt install libxcb-cursor0
 | `matplotlib` | 3.10.8 | Embedded visualizations in the GUI (HZ diagrams, orbital maps, star maps, abundance charts) |
 | `numpy` | 2.4.4 | Numeric arrays for the 3D star-map and abundance visualizations (imported directly by `gui/visualizations/plot_helpers.py`) |
 | `pyvo` | 1.8.1 | GAVO TAP async jobs for the GCNS import (option 58 — Gaia Catalogue of Nearby Stars) |
-| `pytest` | — | Test runner only (`venv/bin/python -m pytest`); the app itself does not need it |
+| `pytest` | 9.0.3 | Test runner only (`venv/bin/python -m pytest`); the app itself does not need it |
 
-> Versions above are the tested baseline; `requirements.txt` pins only the matplotlib range (`>=3.6,<4`) and otherwise installs the latest compatible release of each library. A fresh install today therefore gets newer, untested versions (including a new astropy major version, 8.x). Installation step 3 shows how to install the tested ones.
+> Versions above are the tested baseline, and `requirements.txt` pins exactly these. Newer releases (astropy 8.0.3, astroquery 0.4.12, numpy 2.5.5, matplotlib 3.11.2, pyvo 1.10.0, PySide6 6.12.1) passed the offline suite on 2026-12-25, but SIMBAD and VizieR could not be tested live because of the CDS outage. Run the live tests before raising the pins.
 
 ### Optional — Dust / ISM extra (Phase T2, WSL/Linux; macOS untested)
 
@@ -78,12 +78,8 @@ On macOS with Homebrew use `python3.13 -m venv venv`; on Windows activate with `
 pip install -r requirements.txt
 ```
 
-To get the tested versions instead of the newest ones (recommended on a new machine):
-
-```bash
-pip install -r requirements.txt PySide6==6.11.0 astroquery==0.4.11 astropy==7.2.0 \
-    numpy==2.4.4 matplotlib==3.10.8 pyvo==1.8.1 requests==2.33.1
-```
+This installs the tested versions, which are pinned in `requirements.txt`; the packages they depend on are held to tested
+versions by `constraints.txt`, which pip reads automatically. The dust extra below is pinned the same way.
 
 4. **(Optional) Install the Dust / ISM extra** — only for the Phase T2 dust path, in a **WSL/Linux** venv (or, untested, macOS 14+; see the optional-extra note above):
 
