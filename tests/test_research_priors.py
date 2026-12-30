@@ -792,7 +792,10 @@ class TestSisterContractDiscovery(unittest.TestCase):
         import core.research_priors as rp
         repo, f = self._make_sibling("scifiWorldBuilding-claude")
         with mock.patch.object(rp, "_REPO_ROOT", repo):
-            self.assertEqual(rp._discover_sister_contract(), f)
+            found = rp._discover_sister_contract()
+        self.assertIsNotNone(found)
+        # samefile, not ==: on a case-insensitive disk (macOS) the canonical spelling matches first.
+        self.assertTrue(found.samefile(f), found)
 
     def test_falls_back_to_sample_when_no_sibling(self):
         import core.research_priors as rp

@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QPushButton, QLabel, QProgressBar, QComboBox,
 from PySide6.QtCore import Qt, Signal, QObject, QThread
 
 from gui.panels.base import ResultPanel
+from gui.threads import track_thread
 import core.databases
 import core.db
 import core.dust
@@ -67,7 +68,7 @@ class CsvUtilityPanel(ResultPanel):
         self.clear_results()
         self.set_status("Generating star systems database…")
 
-        self._thread = QThread()
+        self._thread = track_thread(QThread())
         self._worker = _CsvWorker()
         self._worker.moveToThread(self._thread)
 
@@ -502,7 +503,7 @@ class ImportGcnsPanel(ResultPanel):
         self.clear_results()
         self.set_status("Importing GCNS data…")
 
-        self._thread = QThread()
+        self._thread = track_thread(QThread())
         self._worker = _GcnsWorker()
         self._worker.moveToThread(self._thread)
 
@@ -630,7 +631,7 @@ class ImportHypatiaPanel(ResultPanel):
         self.clear_results()
         self.set_status("Importing Hypatia cache…")
 
-        self._thread = QThread()
+        self._thread = track_thread(QThread())
         self._worker = _HypatiaWorker()
         self._worker.moveToThread(self._thread)
 
@@ -860,7 +861,7 @@ class FetchDustMapPanel(ResultPanel):
         self.clear_results()
         self.set_status("Checking dust cache…" if check_only else "Fetching dust maps…")
 
-        self._thread = QThread()
+        self._thread = track_thread(QThread())
         self._worker = _DustFetchWorker(map_sel, check_only)
         self._worker.moveToThread(self._thread)
 
@@ -1040,7 +1041,7 @@ class ImportResearchPriorsPanel(ResultPanel):
         self.clear_results()
         self.set_status("Importing research priors…")
 
-        self._thread = QThread()
+        self._thread = track_thread(QThread())
         self._worker = _ResearchPriorsWorker(self._path_edit.text().strip())
         self._worker.moveToThread(self._thread)
         self._thread.started.connect(self._worker.run)

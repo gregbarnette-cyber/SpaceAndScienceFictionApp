@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import QDate, Qt, QTimer, QThread, Signal, QObject
 
 from gui.panels.base import ResultPanel, DiagramToggleMixin, Worker
+from gui.threads import track_thread
 import core.calculators
 import core.viz
 from gui.visualizations.plot_helpers import (
@@ -254,7 +255,7 @@ def _show_body_dialog(parent_widget, body_info: dict):
     # (worker thread) → bridge (main thread) and queues the call, so
     # _populate is always invoked on the main thread where widgets are safe.
     if horizons_id:
-        thread = QThread()
+        thread = track_thread(QThread())
         worker = _BodyInfoWorker(horizons_id)
         bridge = _DialogBridge(_populate)   # stays in main thread
         worker.moveToThread(thread)
@@ -332,7 +333,7 @@ def _solar_anim_span_days(map_data: dict) -> int:
 
 def _run_async(fn, args, on_done):
     """Run fn(*args) on a QThread; deliver the result to on_done on the main thread."""
-    thread = QThread()
+    thread = track_thread(QThread())
     worker = Worker(fn, *args)
     worker.moveToThread(thread)
     triple = (thread, worker, None)

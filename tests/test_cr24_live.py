@@ -11,10 +11,12 @@ from tests._netcheck import live_enabled, simbad_reachable
 from tests._queryharness import make_env, run_query
 
 _ENV = make_env("cr24_live_throwaway.db", SPACE_APP_CATALOG_CACHE="0")
-_CAT = os.environ.get("SPACE_APP_WB_MASS_CATALOG", "/home/greg/Claude/scifiWorldBuilding-Claude/design-lab/"
-                      "star-system-analysis/deliverables/stellar-mass-catalog.json")
-_CSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "cr24",
-                    "cr24_wood2021_vism.csv")
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The WB repo is a sibling checkout, so its path is derived from this one's.
+_CAT = os.environ.get("SPACE_APP_WB_MASS_CATALOG", os.path.join(
+    os.path.dirname(_REPO), "scifiWorldBuilding-Claude",
+    "design-lab/star-system-analysis/deliverables/stellar-mass-catalog.json"))
+_CSV = os.path.join(_REPO, "data", "cr24", "cr24_wood2021_vism.csv")
 # A1's exclusions, with the contract's reasons (G-vector sight line; a visual binary; unexplained grade-A misses;
 # a gated own RV)
 _A1_EXCLUDED = {"alf_cen_a", "alf_cen_b", "prox_cen", "ksi_boo_a", "gj_588", "pi1_uma", "gj_860_a", "gj_860_b",

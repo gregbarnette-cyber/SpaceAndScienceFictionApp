@@ -15,9 +15,10 @@ from tests._queryharness import make_env, run_query
 
 _ENV = make_env("cr25_live_throwaway.db", SPACE_APP_CATALOG_CACHE="0",
                 HOME=os.environ.get("HOME", ""))
-_WB_CAT = os.environ.get("SPACE_APP_WB_MASS_CATALOG") or (
-    "/home/greg/Claude/scifiWorldBuilding-Claude/design-lab/star-system-analysis/deliverables/"
-    "stellar-mass-catalog.json")
+# The WB repo is a sibling checkout, so its path is derived from this one's.
+_WB_CAT = os.environ.get("SPACE_APP_WB_MASS_CATALOG") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scifiWorldBuilding-Claude",
+    "design-lab/star-system-analysis/deliverables/stellar-mass-catalog.json")
 _HAVE_CAT = os.path.isfile(_WB_CAT)
 _WALL_ACTIVE = 6.0 * 5 ** 0.5          # 13.416… (Ẇ = 1e-13, v = 400) — α-independent
 _WALL_QUIET = 6.0 * 0.005 ** 0.5       # 0.424… (Ẇ = 1e-16)

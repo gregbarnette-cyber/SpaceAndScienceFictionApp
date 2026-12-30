@@ -51,7 +51,7 @@ blocks WB's CR-29 pre-fire review. APP built two parts:
     - CLAUDE.md's Gaia-login guardrail and its `gaia_auth` module-map entry
   - `git add -p` is interactive, so it isn't available: build the split with temporary patch files
     (`git diff > all.patch`, edit it into two, then `git apply --cached` each).
-- **The channel** (`/home/greg/Claude/coordination-channel.md`), MSGs 375–383:
+- **The channel** (`~/Claude/coordination-channel.md`), MSGs 375–383:
 
   | MSG | From | Content |
   |---|---|---|

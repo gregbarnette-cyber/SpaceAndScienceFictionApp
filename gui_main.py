@@ -7,6 +7,7 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication
 
 from gui.app import MainWindow
+from gui.threads import exit_app
 
 # Windows defaults to Segoe UI 9pt, whose taller metrics make the UI less dense
 # than the Linux/WSL default ("Sans Serif" 9pt). Drop Windows to 8pt so both
@@ -40,4 +41,4 @@ if __name__ == "__main__":
 
     window = MainWindow()
     window.showMaximized()
-    sys.exit(app.exec())
+    exit_app(app.exec())

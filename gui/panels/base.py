@@ -8,6 +8,8 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QStandardItemModel, QStandardItem
 from PySide6.QtCore import Qt, QObject, QThread, Signal, QTimer
 
+from gui.threads import track_thread
+
 
 class Worker(QObject):
     """Run a callable in a QThread and deliver the result via Qt signals.
@@ -93,7 +95,7 @@ def run_in_thread(owner, fn, args=(), kwargs=None, *, on_result=None,
     Returns (thread, worker).
     """
     kwargs = kwargs or {}
-    thread = QThread()
+    thread = track_thread(QThread())
     worker = Worker(fn, *args, **kwargs)
     worker.moveToThread(thread)
 

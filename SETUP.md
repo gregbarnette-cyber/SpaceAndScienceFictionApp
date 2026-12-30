@@ -187,9 +187,8 @@ To skip all of that, **copy the database from the old machine**. Step by step, f
    In the GUI, open **Utilities → Database Table Status** to see that the tables arrived. The test suite is offline and
    takes ~11–14 min on the WSL box.
 
-Paths under `/home/greg/Claude/` become `/Users/<you>/Claude/` on a Mac. The app itself doesn't hard-code them, but the
-examples in `docs/integration.md`, the coordination-channel path in `CLAUDE.md` and four opt-in live tests
-(`test_cr24_live`, `test_cr25_live`, `test_cr26_live`, `test_cr30_live`) do.
+The app, the tests and the current docs don't hard-code a home folder. Paths under `/home/greg/Claude/` in completed
+plans and change-history notes are from the old WSL machine; read them as `~/Claude/`.
 
 If you don't copy the DB, the app still works: the reference CSVs travel with the repo and auto-seed on first run. Run
 options 52 and 53 once (HWC and Mission Exocat are not auto-seeded), and options 50 / 58 and the Hypatia import when you

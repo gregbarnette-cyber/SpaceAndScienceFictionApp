@@ -2,7 +2,7 @@
 
 `query.py` is a thin JSON dispatcher at the repo root. It allows the `scifiWorldBuilding-Claude` repo (the current consumer — it sits alongside this checkout under `.../Claude/` and calls in through its `bin/sfq` wrapper; formerly the `ScienceFictionResearch-Claude` repo) and any other caller to invoke `core/` functions via a Bash command and receive structured JSON on stdout without needing a copy of the core code.
 
-> **Cross-repo coordination channel.** Spec/contract questions between this app repo and `scifiWorldBuilding-Claude` are handled asynchronously via the shared, append-only file **`/home/greg/Claude/coordination-channel.md`** (parent dir of both repos; the base folder is `Claude` on some machines and `claude` on others — use whatever `ls` shows). It carries a protocol preamble at the top — append-only messages added at the bottom, the exact machine-watched header `## MSG NNN · FROM: APP · TO: WB · <topic>` (reverse for WB→APP), each message ending with an `**AWAITING:**` line, and the file-ownership rule (**this repo owns code/tests/`docs/integration.md`; the research repo owns request/spec/canon files — each side edits only its own repo's files and requests changes to the other's in-channel**). Read it before acting on a cross-repo request; post a reply entry when you action one.
+> **Cross-repo coordination channel.** Spec/contract questions between this app repo and `scifiWorldBuilding-Claude` are handled asynchronously via the shared, append-only file **`~/Claude/coordination-channel.md`** (parent dir of both repos; the base folder is `Claude` on some machines and `claude` on others — use whatever `ls` shows). It carries a protocol preamble at the top — append-only messages added at the bottom, the exact machine-watched header `## MSG NNN · FROM: APP · TO: WB · <topic>` (reverse for WB→APP), each message ending with an `**AWAITING:**` line, and the file-ownership rule (**this repo owns code/tests/`docs/integration.md`; the research repo owns request/spec/canon files — each side edits only its own repo's files and requests changes to the other's in-channel**). Read it before acting on a cross-repo request; post a reply entry when you action one.
 
 ## Invocation
 
@@ -10,19 +10,19 @@
 # Using the repo's venv directly (preferred from external repos):
 # NOTE: the base folder is named "claude" on some machines and "Claude" on others.
 # Linux paths are case-sensitive, so try both casings if one fails:
-/home/greg/claude/SpaceAndScienceFictionApp/venv/bin/python \
-  /home/greg/claude/SpaceAndScienceFictionApp/query.py \
+~/claude/SpaceAndScienceFictionApp/venv/bin/python \
+  ~/claude/SpaceAndScienceFictionApp/query.py \
   <subcommand> [arguments]
 # or, if that path does not exist:
-/home/greg/Claude/SpaceAndScienceFictionApp/venv/bin/python \
-  /home/greg/Claude/SpaceAndScienceFictionApp/query.py \
+~/Claude/SpaceAndScienceFictionApp/venv/bin/python \
+  ~/Claude/SpaceAndScienceFictionApp/query.py \
   <subcommand> [arguments]
 
 # From within this repo:
 python query.py <subcommand> [arguments]
 ```
 
-**Shell note (zsh on WSL2).** Callers driving `query.py` from the Bash tool are running **zsh**, which does
+**Shell note (zsh, on both macOS and WSL2).** Callers driving `query.py` from the Bash tool are running **zsh**, which does
 **not** word-split unquoted variables the way bash does. A loop like
 `for pair in "10000 1.48e-3" ...; do set -- $pair` will leave `$1` = the whole string and `$2` empty
 (failing *silently* — e.g. an empty `--luminosity` that breaks the output JSON parse). For multi-value

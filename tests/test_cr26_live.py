@@ -20,9 +20,10 @@ from tests._queryharness import make_env, run_query
 
 REPO = Path(__file__).resolve().parent.parent
 _DB = REPO / "data" / "space_app.db"
-_WB_CAT = os.environ.get("SPACE_APP_WB_MASS_CATALOG") or (
-    "/home/greg/Claude/scifiWorldBuilding-Claude/design-lab/star-system-analysis/deliverables/"
-    "stellar-mass-catalog.json")
+# The WB repo is a sibling checkout, so its path is derived from this one's.
+_WB_CAT = os.environ.get("SPACE_APP_WB_MASS_CATALOG") or str(
+    REPO.parent / "scifiWorldBuilding-Claude"
+    / "design-lab/star-system-analysis/deliverables/stellar-mass-catalog.json")
 M = 2e-14
 
 

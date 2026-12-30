@@ -216,8 +216,9 @@ class DossierExportPanel(QWidget):
         # document + figures from it. Reuse ResultPanel's thread plumbing via the window's
         # helper would couple classes; a tiny local thread keeps this panel self-contained.
         from gui.panels.base import ResultPanel, Worker
+        from gui.threads import track_thread
         from PySide6.QtCore import QThread, QTimer
-        thread = QThread()
+        thread = track_thread(QThread())
         worker = Worker(report.build_system_dossier, star,
                         sections=self._selected_sections(), fmt="json")
         worker.moveToThread(thread)

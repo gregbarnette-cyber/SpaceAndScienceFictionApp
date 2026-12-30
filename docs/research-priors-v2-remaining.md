@@ -174,7 +174,7 @@ summary elsewhere kept asserting the superseded version. One home, referenced fr
 
 ## 5. Coordination
 
-The sister project is reached via an **append-only** channel at `/home/greg/Claude/coordination-channel.md`
+The sister project is reached via an **append-only** channel at `~/Claude/coordination-channel.md`
 — the shared parent of both repos, outside either git tree. It is scratch: both sides mirror anything
 durable into their own repo before discarding it, so **its absence is not lost work**.
 
